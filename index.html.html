@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7ed">
+  <meta name="description" content="Eng Marwa - نكت مصرية متنوعة، نكت مدارس وجواز وشغل ومساطيل. جرعتك اليومية من الضحك!">
+  <title>Eng Marwa 😂 | اضحك من قلبك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fffaf5;
+      --surface: rgba(255,255,255,.92);
+      --surface-solid: #fff;
+      --text: #292524;
+      --muted: #78716c;
+      --line: #fed7aa;
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --pink: #ec4899;
+      --soft: #fff1e6;
+      --shadow: 0 18px 55px rgba(124,45,18,.09);
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #111827;
+      --surface: rgba(30,41,59,.92);
+      --surface-solid: #1e293b;
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --line: #334155;
+      --primary: #fb923c;
+      --primary-dark: #f97316;
+      --pink: #f472b6;
+      --soft: #292524;
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; font-family: "Cairo", sans-serif;
+      color: var(--text); background: var(--bg);
+      transition: background .25s ease, color .25s ease;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; width: 340px; height: 340px; border-radius: 50%;
+      filter: blur(90px); opacity: .22; z-index: -1; pointer-events: none;
+    }
+    body::before { background: #fb923c; top: -130px; right: -100px; }
+    body::after { background: #f472b6; bottom: -150px; left: -100px; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(249,115,22,.35); outline-offset: 3px;
+    }
+    .container { width: min(920px, calc(100% - 32px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand-mark {
+      width:50px; height:50px; flex:none; display:grid; place-items:center; border-radius:17px;
+      color:white; font-size:27px; background:linear-gradient(135deg,#fbbf24,#f97316 55%,#ec4899);
+      box-shadow:0 9px 22px rgba(249,115,22,.25);
+    }
+    .brand h1 { margin:0; font-size:clamp(18px,3vw,24px); line-height:1.3; font-weight:900;
+      background:linear-gradient(90deg,#db2777,#f97316,#d97706); color:transparent; background-clip:text; }
+    .brand p { margin:3px 0 0; color:var(--muted); font-size:12px; font-weight:600; }
+    .theme-btn, .icon-btn {
+      border:1px solid var(--line); background:var(--surface-solid); color:var(--text);
+      border-radius:14px; padding:10px 13px; font-weight:800; transition:.2s;
+    }
+    .theme-btn:hover, .icon-btn:hover { transform:translateY(-2px); border-color:var(--primary); }
+    .hero { padding:34px 0 22px; text-align:center; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:99px;
+      color:#c2410c; background:#ffedd5; font-size:12px; font-weight:900;
+    }
+    html.dark .eyebrow { color:#fed7aa; background:#431407; }
+    .hero h2 { margin:13px 0 7px; font-size:clamp(28px,5vw,43px); line-height:1.35; font-weight:900; }
+    .gradient-text { background:linear-gradient(90deg,#db2777,#f97316,#d97706); color:transparent; background-clip:text; }
+    .hero p { margin:0; color:var(--muted); font-size:14px; }
+    .toolbar {
+      display:grid; grid-template-columns:1fr auto; gap:10px; margin:20px 0 18px;
+    }
+    .search-wrap { position:relative; }
+    .search-wrap span { position:absolute; right:15px; top:50%; transform:translateY(-50%); font-size:18px; }
+    .search-wrap input {
+      width:100%; min-height:49px; padding:10px 46px 10px 14px; border:1px solid var(--line);
+      border-radius:16px; color:var(--text); background:var(--surface-solid); outline:none;
+    }
+    .search-wrap input:focus { border-color:var(--primary); box-shadow:0 0 0 4px rgba(249,115,22,.10); }
+    .random-btn {
+      border:0; border-radius:16px; padding:0 17px; color:#fff; font-weight:900;
+      background:linear-gradient(120deg,#ec4899,#f97316); box-shadow:0 8px 20px rgba(249,115,22,.2);
+      transition:.2s; white-space:nowrap;
+    }
+    .random-btn:hover, .main-btn:hover { transform:translateY(-2px); filter:brightness(1.04); }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:22px 2px 12px; }
+    .section-head h3 { margin:0; font-size:15px; font-weight:900; }
+    .count { color:var(--muted); font-size:12px; font-weight:800; }
+    .chips { display:flex; gap:9px; overflow-x:auto; padding:3px 2px 12px; scrollbar-width:none; }
+    .chips::-webkit-scrollbar { display:none; }
+    .chip {
+      flex:none; padding:9px 15px; border-radius:14px; border:1px solid var(--line);
+      color:var(--text); background:var(--surface-solid); font-size:13px; font-weight:800; transition:.2s;
+    }
+    .chip.active { border-color:transparent; color:white; background:linear-gradient(110deg,#ec4899,#f97316,#f59e0b); box-shadow:0 7px 17px rgba(249,115,22,.18); }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 15px; }
+    .tab { padding:8px 13px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:12px; font-weight:800; }
+    .tab.active { color:var(--primary-dark); border-color:var(--primary); background:var(--soft); }
+    .joke-card {
+      position:relative; overflow:hidden; padding:clamp(22px,5vw,42px); border:1px solid var(--line);
+      border-radius:28px; background:var(--surface); box-shadow:var(--shadow);
+    }
+    .joke-card::before { content:"😂"; position:absolute; left:16px; top:-20px; font-size:105px; opacity:.055; transform:rotate(-15deg); pointer-events:none; }
+    .joke-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; position:relative; }
+    .category-badge { padding:7px 12px; border-radius:12px; background:var(--soft); color:var(--primary-dark); font-size:12px; font-weight:900; }
+    .joke-id { color:var(--muted); font-size:12px; font-weight:800; }
+    .joke-text {
+      position:relative; display:grid; place-items:center; min-height:180px; margin:20px 0;
+      text-align:center; font-family:"Tajawal","Cairo",sans-serif; font-size:clamp(21px,3.6vw,31px);
+      line-height:1.9; font-weight:800; animation:appear .35s ease both;
+    }
+    @keyframes appear { from {opacity:0; transform:translateY(9px) scale(.98)} to {opacity:1; transform:none} }
+    .joke-actions { display:flex; flex-wrap:wrap; gap:9px; padding-top:19px; border-top:1px solid var(--line); }
+    .action {
+      flex:1; min-width:105px; padding:11px 13px; border-radius:14px; border:1px solid var(--line);
+      background:var(--surface-solid); color:var(--text); font-size:13px; font-weight:900; transition:.2s;
+    }
+    .action:hover { transform:translateY(-2px); border-color:var(--primary); }
+    .action.liked { background:#fff1e6; color:#c2410c; border-color:#fdba74; }
+    html.dark .action.liked { background:#431407; color:#fed7aa; }
+    .action .small-count { display:inline-block; margin-right:4px; padding:1px 7px; border-radius:99px; background:rgba(249,115,22,.13); }
+    .main-btn {
+      display:flex; justify-content:center; align-items:center; gap:10px; width:100%; margin-top:15px;
+      padding:15px 20px; border:0; border-radius:17px; color:#fff; font-size:17px; font-weight:900;
+      background:linear-gradient(110deg,#ec4899,#f97316,#f59e0b); box-shadow:0 10px 25px rgba(249,115,22,.22); transition:.2s;
+    }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:24px; }
+    .panel { padding:21px; border:1px solid var(--line); border-radius:22px; background:var(--surface); box-shadow:var(--shadow); }
+    .panel h3 { margin:0 0 5px; font-size:17px; font-weight:900; }
+    .panel .sub { margin:0 0 16px; color:var(--muted); font-size:12px; }
+    .field { width:100%; margin-bottom:11px; padding:11px 13px; border:1px solid var(--line); border-radius:13px; background:var(--surface-solid); color:var(--text); outline:none; }
+    textarea.field { resize:vertical; min-height:95px; }
+    .submit-btn { width:100%; padding:11px; border:0; border-radius:13px; color:white; font-weight:900; background:linear-gradient(110deg,#0ea5e9,#2563eb); }
+    .mini-list { display:grid; gap:9px; }
+    .mini-joke { display:flex; align-items:center; gap:10px; padding:10px; border-radius:13px; background:var(--soft); cursor:pointer; transition:.2s; }
+    .mini-joke:hover { transform:translateX(-3px); }
+    .mini-joke .mini-text { flex:1; min-width:0; font-size:12px; font-weight:800; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .mini-joke .mini-likes { color:var(--primary-dark); font-size:11px; font-weight:900; white-space:nowrap; }
+    .empty { padding:25px 12px; text-align:center; color:var(--muted); font-weight:700; }
+    footer { padding:28px 12px 35px; margin-top:28px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:12px; }
+    footer strong { color:var(--primary); }
+    .toast {
+      position:fixed; z-index:50; bottom:22px; left:50%; transform:translate(-50%,20px);
+      opacity:0; pointer-events:none; padding:12px 18px; border-radius:14px;
+      color:white; background:#1f2937; box-shadow:0 12px 30px rgba(0,0,0,.2);
+      font-size:13px; font-weight:800; transition:.25s; white-space:nowrap; max-width:calc(100% - 30px);
+    }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:650px) {
+      .container { width:min(100% - 24px,920px); }
+      .topbar-inner { min-height:70px; }
+      .brand-mark { width:44px; height:44px; border-radius:15px; }
+      .brand p { max-width:220px; font-size:10px; }
+      .toolbar { grid-template-columns:1fr; }
+      .random-btn { min-height:45px; }
+      .two-col { grid-template-columns:1fr; }
+      .joke-text { min-height:155px; }
+      .action { min-width:calc(50% - 9px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+
+    /* Eng Marwa opening heart splash */
+    .welcome-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fff1f7 0%,#ffe4ee 42%,#fbcfe8 100%);transition:opacity .65s ease,visibility .65s ease}
+    .welcome-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+    .welcome-content{position:relative;z-index:2;text-align:center;padding:24px}
+    .welcome-heart{font-size:clamp(100px,22vw,190px);line-height:1;display:block;filter:drop-shadow(0 15px 24px #e11d4860);animation:heartBeat .85s ease-in-out infinite}
+    .welcome-title{margin:22px 0 0;color:#9d174d;font-family:'Tajawal','Cairo',sans-serif;font-size:clamp(30px,7vw,58px);font-weight:900;letter-spacing:1px;opacity:0;transform:translateY(18px) scale(.8);text-shadow:0 5px 20px #ec489940}
+    .welcome-splash.show-title .welcome-title{animation:titlePop .65s cubic-bezier(.2,1.5,.5,1) forwards}
+    .welcome-splash.burst .welcome-heart{animation:heartBurst .48s ease-in forwards}
+    .welcome-particle{position:absolute;left:50%;top:46%;font-size:clamp(20px,4vw,38px);pointer-events:none;animation:particleFly 1.15s cubic-bezier(.12,.7,.25,1) forwards}
+    @keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(.98)}45%{transform:scale(1.17)}65%{transform:scale(1)}}
+    @keyframes heartBurst{0%{transform:scale(1);opacity:1}55%{transform:scale(1.65);opacity:.9}100%{transform:scale(0);opacity:0}}
+    @keyframes titlePop{to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes particleFly{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.2) rotate(var(--r));opacity:0}}
+    @media(prefers-reduced-motion:reduce){.welcome-heart,.welcome-splash.show-title .welcome-title,.welcome-particle{animation-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="welcome-splash" id="welcome-splash" aria-label="Welcome to Eng Marwa">
+    <div class="welcome-content">
+      <span class="welcome-heart" aria-hidden="true">❤️</span>
+      <h2 class="welcome-title">Eng Marwa</h2>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" role="button" tabindex="0" onclick="window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter')window.scrollTo({top:0,behavior:'smooth'})">
+        <div class="brand-mark">🤣</div>
+        <div>
+          <h1>Eng Marwa</h1>
+          <p>جرعتك اليومية من الضحك اللي ملوش آخر 😂</p>
+        </div>
+      </div>
+      <button class="theme-btn" id="theme-toggle" type="button" onclick="toggleTheme()">🌙 <span id="theme-label">الوضع الليلي</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">✨ أهلاً بيك في مملكة الضحك</span>
+      <h2>الدنيا قصيرة... <span class="gradient-text">اضحك شوية!</span></h2>
+      <p>اختار مودك، دور على نكتتك، وابعت الضحكة لصحابك ❤️</p>
+    </section>
+
+    <div class="toolbar">
+      <label class="search-wrap">
+        <span>🔎</span>
+        <input id="search-input" type="search" placeholder="بتدور على نكتة معينة؟ اكتب كلمة..." autocomplete="off" aria-label="ابحث في النكت">
+      </label>
+      <button class="random-btn" type="button" onclick="showRandomJoke()">🎲 فاجئني بنكتة</button>
+    </div>
+
+    <section aria-label="تصنيفات النكت">
+      <div class="section-head">
+        <h3>🎯 اختار نوع الضحك</h3>
+        <span class="count" id="jokes-count-badge">0 نكتة</span>
+      </div>
+      <div class="chips" id="categories-container"></div>
+    </section>
+
+    <div class="tabs" aria-label="طريقة عرض النكت">
+      <button class="tab active" data-view="all" onclick="setView('all')">🌟 كل النكت</button>
+      <button class="tab" data-view="popular" onclick="setView('popular')">🔥 الأكثر إعجابًا</button>
+      <button class="tab" data-view="favorites" onclick="setView('favorites')">❤️ المفضلة</button>
+      <button class="tab" data-view="daily" onclick="setView('daily')">☀️ نكتة اليوم</button>
+    </div>
+
+    <section aria-label="النكتة الحالية">
+      <article class="joke-card">
+        <div class="joke-meta">
+          <span class="category-badge" id="current-category-badge">⚡ نكت سريعة</span>
+          <span class="joke-id" id="joke-number">#1</span>
+        </div>
+        <p class="joke-text" id="joke-text" aria-live="polite">جاري تجهيز الضحك...</p>
+        <div class="joke-actions">
+          <button class="action" id="like-btn" type="button" onclick="likeCurrentJoke()">😂 فطست ضحك <span class="small-count" id="like-count">0</span></button>
+          <button class="action" id="favorite-btn" type="button" onclick="toggleFavorite()">❤️ أضف للمفضلة</button>
+          <button class="action" type="button" onclick="copyCurrentJoke()">📋 نسخ</button>
+          <button class="action" type="button" onclick="shareWhatsApp()">💬 واتساب</button>
+        </div>
+      </article>
+      <button class="main-btn" type="button" onclick="nextJoke()">هات نكتة تانية <span>🤣</span></button>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h3>✍️ عندك نكتة جامدة؟</h3>
+        <p class="sub">ضيفها عندك في المملكة وخلي الضحك مستمر!</p>
+        <form id="add-joke-form">
+          <select class="field" id="new-joke-category" required aria-label="تصنيف النكتة">
+            <option value="نكت سريعة">⚡ نكت سريعة</option>
+            <option value="نكت مساطيل">🤪 نكت مساطيل</option>
+            <option value="نكت مدارس">🎒 نكت مدارس</option>
+            <option value="نكت مصريين">🇪🇬 نكت مصريين</option>
+            <option value="نكت جواز">💍 نكت جواز</option>
+            <option value="نكت شغل">💼 نكت شغل</option>
+          </select>
+          <textarea class="field" id="new-joke-text" maxlength="500" required placeholder="اكتب النكتة هنا..."></textarea>
+          <button class="submit-btn" type="submit">نشر النكتة 🚀</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>🏆 نكت واخدة تفاعل</h3>
+        <p class="sub">النكت اللي ضحكت الناس أكتر</p>
+        <div class="mini-list" id="popular-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    اضحك من قلبك، الدنيا مش مستاهلة 😂❤️<br>
+    <strong>Eng Marwa</strong> — معمولة عشان ترسم ابتسامة
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // قاعدة بيانات النكت الأصلية - تم الحفاظ على جميع النكت الـ 42.
+    const initialJokes = [
+            // --- نكت سريعة ---
+            { id: 1, category: "نكت سريعة", text: "مرة واحد بخيل أوي، ولاده نجحوا في الامتحان، جابلهم كورة وقالهم: لو نجحتوا السنة الجاية هنفخهالكم!", likes: 124 },
+            { id: 2, category: "نكت سريعة", text: "مرة واحد أقرع حس بحاجة بتمشي على راسه، حط إيده لقاها نملة، جه يشيلها قالتله: استنى بس آخر زحليقة!", likes: 158 },
+            { id: 3, category: "نكت سريعة", text: "مرة واحد كهربائي أتجوز أربعة، جابلهم مشترك!", likes: 92 },
+            { id: 4, category: "نكت سريعة", text: "مرة دكتور سنان اشترى عمارة، أجرها كلها إلا الدور الأرضي خلاه خلع!", likes: 67 },
+            { id: 5, category: "نكت سريعة", text: "مرة واحد نام متأخر.. لقى الحلم بدأ!", likes: 113 },
+            { id: 6, category: "نكت سريعة", text: "مرة واحد غبي ماشي في الشارع لقى قشرة موزة، قال: يا نهار أبيض.. هتزحلق تاني!", likes: 89 },
+            { id: 7, category: "نكت سريعة", text: "مرة واحد شاف ساعة واقفة، جابلها كرسي!", likes: 54 },
+
+            // --- نكت مساطيل ---
+            { id: 8, category: "نكت مساطيل", text: "مسطول بيقول لصاحبه: أنا حلمت إني رحت فرنسا، صاحبه قاله: وأنا حلمت إني اتجوزت، الأول قاله: طب مقولتليش ليه كنت جيت حضرت الفرح؟ قاله: ما أنا سألت عليك قالولي سافرت فرنسا!", likes: 210 },
+            { id: 9, category: "نكت مساطيل", text: "مسطول واقف قدام مراية ومغمض عينيه، مراته بتسأله: بتعمل إيه؟ قالها: بشوف شكلي إزاي وأنا نايم!", likes: 184 },
+            { id: 10, category: "نكت مساطيل", text: "مسطول اشترى عربية جديدة، بالليل فتح الكبوت لقى الموتور مش موجود، اتصل بالتوكيل زعلان، قالوله: يا فندم دي عربية الموتور بتاعها ورا! قالهم: طب الحمد لله.. أصل أنا لقيت موتور في الشنطة!", likes: 196 },
+            { id: 11, category: "نكت مساطيل", text: "مسطول بيقول لصاحبه: عيني حمرا أوي ومش عارف أعمل إيه؟ قاله: أول ما تخضر امشي على طول!", likes: 142 },
+            { id: 12, category: "نكت مساطيل", text: "مسطول اتصل بالإذاعة وقالهم: عايز أهدي أغنية لأمي بمناسبة عيد ميلادها.. المذيع قاله: واسمها إيه الوالدة؟ قاله: ماما!", likes: 165 },
+            { id: 13, category: "نكت مساطيل", text: "مسطول دخل صيدلية قال للدكتور: عندك لبن أطفال؟ قاله: أه، اسمه إيه؟ قاله: أي اسم، هو لسه بيعرف يقرا؟!", likes: 129 },
+            { id: 14, category: "نكت مساطيل", text: "مسطول بيسأل صاحبه: هو النهاردة السبت ولا الأحد؟ قاله: الاتنين. قاله: ما شاء الله، جايين مع بعض!", likes: 138 },
+
+            // --- نكت مدارس ---
+            { id: 15, category: "نكت مدارس", text: "المدرس: لو معاك 10 جنيه وأخوك خد منك 5 جنيه، يبقى فاضل معاك كام؟ الطالب: فاضل معايا 10 جنيه وجثة أخويا يا أستاذ!", likes: 230 },
+            { id: 16, category: "نكت مدارس", text: "المدرس بيسأل الطالب: ليه السمك مبيتكلمش؟ الطالب قاله: جرب كده تحط راسك في المية وتتكلم يا أستاذ!", likes: 147 },
+            { id: 17, category: "نكت مدارس", text: "الأب بيسأل ابنه: عملت إيه في الامتحان النهاردة؟ الابن قاله: والله يا بابا كان سهل أوي لدرجة إني سبت الورقة فاضية عشان مصعبش عليهم التصحيح!", likes: 173 },
+            { id: 18, category: "نكت مدارس", text: "مدرس رياضيات خلف ولدين واستنتج التالت!", likes: 118 },
+            { id: 19, category: "نكت مدارس", text: "طالب كسول وقع منه القلم في الامتحان، سلم الورقة وخرج!", likes: 96 },
+            { id: 20, category: "نكت مدارس", text: "المدرس: مين اللي فتح مصر؟ الطالب: والله يا أستاذ مش أنا، ده أنا لسه داخل الفصل حالاً!", likes: 131 },
+            { id: 21, category: "نكت مدارس", text: "مدرس جغرافيا سأل طالب: ما هي عاصمة فرنسا؟ الطالب قاله: فاء يا أستاذ!", likes: 88 },
+
+            // --- نكت مصريين ---
+            { id: 22, category: "نكت مصريين", text: "واحد مصري راح للدكتور وقاله: يا دكتور كل ما أشرب شاي عيني بتوجعني. الدكتور قاله: طلع المعلقة من الكوباية!", likes: 189 },
+            { id: 23, category: "نكت مصريين", text: "مرة واحد كسب مليون جنيه، راح البنك ياخدهم، الموظف قاله: عايزهم فكة ولا ورق؟ قاله: لا حطهملي في كيس أسود عشان الحسد!", likes: 176 },
+            { id: 24, category: "نكت مصريين", text: "مرة واحد اشترى تليفون جديد، صاحبه قاله: مبروك، ابعتلي رنة. قام رماه من البلكونة وقاله: وصلك؟!", likes: 141 },
+            { id: 25, category: "نكت مصريين", text: "مرة واحد راح أمريكا، لقى الناس كلها بتتكلم إنجليزي، قال: سبحان الله.. حتى العيال الصغيرة بتتكلم إنجليزي!", likes: 155 },
+            { id: 26, category: "نكت مصريين", text: "واحد دخل مطعم وطلب شوربة، لقى فيها دبابة، نادى الجرسون وقاله: إيه ده؟ الجرسون قاله: دي دبابة يا فندم. قاله: طب فين بقية الجيش؟!", likes: 122 },
+            { id: 27, category: "نكت مصريين", text: "واحد مصري دخل مسابقة من سيربح المليون، أول سؤال: ما هو الطائر الذي يلد ولا يبيض؟ اتصل بصديق وقاله: ألو.. إنت فين؟ تعالى بسرعة في سؤال غريب أوي!", likes: 134 },
+            { id: 28, category: "نكت مصريين", text: "واحد كسول جداً وقع منه قرش في الأرض، قال: يلا مش مهم.. ده قرش، قام وقع منه الجنيه، قال: خلاص نزل يجيب القرش!", likes: 110 },
+
+            // --- نكت جواز ---
+            { id: 29, category: "نكت جواز", text: "واحد بيقول لمراته: أنا النهاردة شفت واحدة شبهك بالظبط في الشارع! قالتله بلهفة: بجد؟ وكانت حلوة؟ قالها: لأ، ما أنا قولتلك شبهك بالظبط!", likes: 245 },
+            { id: 30, category: "نكت جواز", text: "واحد بيقول لصاحبه: مراتي دايماً بتكلم نفسها! صاحبه قاله: عادي، أنا مراتي بتكلم نفسها برضه، بس الفرق إن مراتك عارفة إن محدش سامعها، إنما مراتي فاكرة إني سامعها!", likes: 218 },
+            { id: 31, category: "نكت جواز", text: "واحد مراته نكدية أوي، يوم عيد ميلادها جابلها تورتة وكتب عليها: كل سنة وأنتي طيبة يا أغلى من حياتي.. قالتله: يعني حياتك رخيصة للدرجة دي؟!", likes: 199 },
+            { id: 32, category: "نكت جواز", text: "الزوجة: إنت مبتقوليش بحبك زي أيام الخطوبة ليه؟ الزوج: هو في حد بيفضل يجري ورا الأتوبيس بعد ما يركبه؟!", likes: 174 },
+            { id: 33, category: "نكت جواز", text: "واحد بيقول لمراته: نفسي أرجع أعزب تاني! قالتله: ليه يا حبيبي؟ قالها: عشان أتجوزك من أول وجديد.. (أنقذ الموقف في آخر ثانية 😂)", likes: 162 },
+            { id: 34, category: "نكت جواز", text: "واحدة بتقول لجوزها: إيه أكتر حاجة بتحبها فيا؟ جمالي ولا ذكائي؟ قالها: بصراحة بحب خفة دمك وأنتي بتسألي الأسئلة دي!", likes: 151 },
+            { id: 35, category: "نكت جواز", text: "زوجة بتسأل جوزها: لو مت هتتجوز بعدي؟ قالها: مستحيل طبعاً! قالتله: ليه؟ قالها: هو في حد يقع في حفرة ويرجع يقع فيها تاني؟!", likes: 188 },
+
+            // --- نكت شغل ---
+            { id: 36, category: "نكت شغل", text: "المدير للموظف: إنت بتيجي متأخر ليه كل يوم؟ الموظف: يا فندم ده مكتوب في يافطة الأسانسير 'ممنوع صعود أكثر من 6 أفراد' وأنا بصبر عشان مكدبش اليافطة!", likes: 132 },
+            { id: 37, category: "نكت شغل", text: "موظف بيقول لمديره: يا فندم أنا بقالي 5 سنين بطلب زيادة في المرتب! المدير قاله: برافو عليك، دي اسمها ثبات على المبدأ، كمل زي ما إنت!", likes: 167 },
+            { id: 38, category: "نكت شغل", text: "واحد راح يعمل انترفيو، الـ HR سأله: شايف نفسك فين بعد 5 سنين؟ قاله: لو ربنا أحياني هكون في بيتي مش في الشركة دي إن شاء الله!", likes: 204 },
+            { id: 39, category: "نكت شغل", text: "موظف بيسأل زميله: هو ليه المدير بيبصلنا واحنا بنشتغل؟ زميله قاله: عشان يتأكد إننا بنمثل بضمير!", likes: 119 },
+            { id: 40, category: "نكت شغل", text: "المدير: ليه نمت على مكتبك؟ الموظف: لا يا فندم أنا كنت بغمض عيني عشان أتخيل حجم النجاح اللي هنحققه!", likes: 144 },
+            { id: 41, category: "نكت شغل", text: "واحد اتصل بالشغل وقالهم: أنا مش هقدر أجي النهاردة عشان تعبان. المدير قاله: تعبان من إيه؟ قاله: تعبان من إني بشتغل كل يوم!", likes: 158 },
+            { id: 42, category: "نكت شغل", text: "المدير بيسأل موظف جديد: إيه أكبر نقطة ضعف عندك؟ قاله: الصراحة. المدير قاله: بس الصراحة مش نقطة ضعف! قاله: مش فارق معايا رأيك بصراحة!", likes: 193 }
+        ];
+    const categories = [
+      {name:"الكل",icon:"🌟"},{name:"نكت سريعة",icon:"⚡"},{name:"نكت مساطيل",icon:"🤪"},
+      {name:"نكت مدارس",icon:"🎒"},{name:"نكت مصريين",icon:"🇪🇬"},{name:"نكت جواز",icon:"💍"},{name:"نكت شغل",icon:"💼"}
+    ];
+    const STORAGE_KEY = "mamlaket_eldehk_v2";
+    let jokes = [];
+    let currentCategory = "الكل";
+    let currentJoke = null;
+    let seenJokeIds = new Set();
+    let likedJokeIds = new Set();
+    let favoriteJokeIds = new Set();
+    let currentView = "all";
+    let toastTimer;
+
+    function safeRead() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && Array.isArray(saved.jokes)) {
+          jokes = saved.jokes.filter(j => j && Number.isFinite(Number(j.id)) && typeof j.text === "string")
+            .map(j => ({id:Number(j.id),category:String(j.category || "نكت سريعة"),text:j.text,likes:Math.max(0,Number(j.likes)||0)}));
+          likedJokeIds = new Set(Array.isArray(saved.liked) ? saved.liked : []);
+          favoriteJokeIds = new Set(Array.isArray(saved.favorites) ? saved.favorites : []);
+        } else {
+          // ترحيل بيانات النسخة القديمة إن وجدت.
+          const oldJokes = JSON.parse(localStorage.getItem("mamlaket_eldehk_data") || "null");
+          const oldLikes = JSON.parse(localStorage.getItem("mamlaket_eldehk_likes") || "[]");
+          jokes = Array.isArray(oldJokes) ? oldJokes : [...initialJokes];
+          likedJokeIds = new Set(Array.isArray(oldLikes) ? oldLikes : []);
+        }
+      } catch (error) {
+        console.warn("تعذر قراءة البيانات المحفوظة، سيتم استخدام النكت الأصلية.", error);
+        jokes = [...initialJokes];
+      }
+      if (!jokes.length) jokes = [...initialJokes];
+      saveData();
+    }
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          jokes, liked:[...likedJokeIds], favorites:[...favoriteJokeIds]
+        }));
+      } catch (error) {
+        showToast("مساحة التخزين في المتصفح ممتلئة ⚠️");
+      }
+    }
+    function initTheme() {
+      let theme = "light";
+      try { theme = localStorage.getItem("mamlaket_eldehk_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch {}
+      applyTheme(theme === "dark");
+    }
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      document.getElementById("theme-toggle").firstChild.textContent = dark ? "☀️ " : "🌙 ";
+      document.getElementById("theme-label").textContent = dark ? "الوضع النهاري" : "الوضع الليلي";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = dark ? "#111827" : "#fff7ed";
+    }
+    function toggleTheme() {
+      const dark = !document.documentElement.classList.contains("dark");
+      applyTheme(dark);
+      try { localStorage.setItem("mamlaket_eldehk_theme", dark ? "dark" : "light"); } catch {}
+      showToast(dark ? "الوضع الليلي اشتغل 🌙" : "الوضع النهاري اشتغل ☀️");
+    }
+    function categoryIcon(name) { return categories.find(c => c.name === name)?.icon || "😂"; }
+    function renderCategories() {
+      const box = document.getElementById("categories-container");
+      box.replaceChildren();
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (cat.name === currentCategory ? " active" : "");
+        btn.textContent = `${cat.icon} ${cat.name}`;
+        btn.onclick = () => {
+          currentCategory = cat.name;
+          currentView = "all";
+          document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === "all"));
+          seenJokeIds.clear();
+          renderCategories();
+          nextJoke();
+        };
+        box.appendChild(btn);
+      });
+    }
+    function getFilteredJokes() {
+      let list = [...jokes];
+      if (currentCategory !== "الكل") list = list.filter(j => j.category === currentCategory);
+      const query = document.getElementById("search-input").value.trim().toLocaleLowerCase("ar");
+      if (query) list = list.filter(j => j.text.toLocaleLowerCase("ar").includes(query) || j.category.toLocaleLowerCase("ar").includes(query));
+      if (currentView === "popular") list.sort((a,b) => b.likes-a.likes);
+      if (currentView === "favorites") list = list.filter(j => favoriteJokeIds.has(j.id));
+      if (currentView === "daily") {
+        if (!list.length) return [];
+        const dayIndex = Math.floor(Date.now() / 86400000);
+        return [list[dayIndex % list.length]];
+      }
+      return list;
+    }
+    function updateCount() {
+      const count = getFilteredJokes().length;
+      document.getElementById("jokes-count-badge").textContent = `${count} ${count === 1 ? "نكتة" : "نكتة متاحة"}`;
+    }
+    function displayJoke(joke) {
+      if (!joke) return;
+      currentJoke = joke;
+      const text = document.getElementById("joke-text");
+      text.style.animation = "none";
+      void text.offsetWidth;
+      text.style.animation = "";
+      text.textContent = joke.text;
+      document.getElementById("current-category-badge").textContent = `${categoryIcon(joke.category)} ${joke.category}`;
+      document.getElementById("joke-number").textContent = `#${joke.id}`;
+      document.getElementById("like-count").textContent = joke.likes;
+      document.getElementById("like-btn").classList.toggle("liked", likedJokeIds.has(joke.id));
+      const fav = favoriteJokeIds.has(joke.id);
+      document.getElementById("favorite-btn").classList.toggle("liked", fav);
+      document.getElementById("favorite-btn").textContent = fav ? "💖 في المفضلة" : "❤️ أضف للمفضلة";
+      updateCount();
+    }
+    function nextJoke() {
+      const list = getFilteredJokes();
+      if (!list.length) {
+        currentJoke = null;
+        document.getElementById("joke-text").textContent = currentView === "favorites" ? "لسه مفيش نكت في المفضلة ❤️" : "ملقيناش نكت هنا.. جرّب بحث أو تصنيف تاني 😅";
+        document.getElementById("current-category-badge").textContent = "😂 مملكة الضحك";
+        document.getElementById("joke-number").textContent = "";
+        document.getElementById("like-count").textContent = "0";
+        document.getElementById("like-btn").classList.remove("liked");
+        document.getElementById("favorite-btn").classList.remove("liked");
+        updateCount();
+        return;
+      }
+      let available = currentView === "daily" ? list : list.filter(j => !seenJokeIds.has(j.id));
+      if (!available.length) {
+        seenJokeIds.clear();
+        available = list.length > 1 && currentJoke ? list.filter(j => j.id !== currentJoke.id) : list;
+      }
+      const selected = available[Math.floor(Math.random() * available.length)];
+      seenJokeIds.add(selected.id);
+      displayJoke(selected);
+    }
+    function showRandomJoke() {
+      const list = getFilteredJokes();
+      if (!list.length) return nextJoke();
+      const selected = list[Math.floor(Math.random() * list.length)];
+      seenJokeIds.add(selected.id);
+      displayJoke(selected);
+      showToast("نكتة عشوائية مخصوص ليك 🎲");
+    }
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+      seenJokeIds.clear();
+      nextJoke();
+      if (view === "daily") showToast("دي نكتة اليوم ☀️");
+    }
+    function likeCurrentJoke() {
+      if (!currentJoke) return;
+      const joke = jokes.find(j => j.id === currentJoke.id);
+      if (!joke) return;
+      if (likedJokeIds.has(joke.id)) {
+        likedJokeIds.delete(joke.id);
+        joke.likes = Math.max(0, joke.likes - 1);
+        showToast("شيلنا الإعجاب");
+      } else {
+        likedJokeIds.add(joke.id);
+        joke.likes++;
+        showToast("تدوم الضحكة يا بطل! 😂");
+      }
+      saveData();
+      displayJoke(joke);
+      renderPopular();
+    }
+    function toggleFavorite() {
+      if (!currentJoke) return;
+      if (favoriteJokeIds.has(currentJoke.id)) {
+        favoriteJokeIds.delete(currentJoke.id);
+        showToast("اتشالت من المفضلة");
+      } else {
+        favoriteJokeIds.add(currentJoke.id);
+        showToast("اتضافت للمفضلة ❤️");
+      }
+      saveData();
+      displayJoke(currentJoke);
+      renderPopular();
+      if (currentView === "favorites" && !favoriteJokeIds.has(currentJoke.id)) nextJoke();
+    }
+    async function copyCurrentJoke() {
+      if (!currentJoke) return;
+      const text = `${currentJoke.text}\n\n😂 من موقع Eng Marwa`;
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+        else {
+          const helper = document.createElement("textarea");
+          helper.value = text; helper.style.position = "fixed"; helper.style.opacity = "0";
+          document.body.appendChild(helper); helper.select();
+          const ok = document.execCommand("copy"); helper.remove();
+          if (!ok) throw new Error("copy failed");
+        }
+        showToast("تم نسخ النكتة! ابعتها لصحابك 📋");
+      } catch { showToast("النسخ مش متاح، حاول تاني ⚠️"); }
+    }
+    function shareWhatsApp() {
+      if (!currentJoke) return;
+      const text = encodeURIComponent(`${currentJoke.text}\n\n😂 اضحك أكتر على Eng Marwa\n${location.href}`);
+      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+    }
+    function addJoke(event) {
+      event.preventDefault();
+      const category = document.getElementById("new-joke-category").value;
+      const input = document.getElementById("new-joke-text");
+      const text = input.value.trim();
+      if (text.length < 10) return showToast("اكتب نكتة أطول شوية عشان نضحك 😅");
+      const id = jokes.reduce((max,j) => Math.max(max, Number(j.id)||0), 0) + 1;
+      const joke = {id,category,text,likes:0};
+      jokes.unshift(joke);
+      saveData();
+      input.value = "";
+      currentCategory = category;
+      currentView = "all";
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === "all"));
+      seenJokeIds.clear();
+      renderCategories();
+      seenJokeIds.add(id);
+      displayJoke(joke);
+      renderPopular();
+      window.scrollTo({top:0,behavior:"smooth"});
+      showToast("نكتتك نورت المملكة! 🎉");
+    }
+    function renderPopular() {
+      const box = document.getElementById("popular-list");
+      box.replaceChildren();
+      const list = [...jokes].sort((a,b) => b.likes-a.likes).slice(0,4);
+      list.forEach(joke => {
+        const item = document.createElement("div");
+        item.className = "mini-joke";
+        item.tabIndex = 0;
+        const text = document.createElement("span");
+        text.className = "mini-text";
+        text.textContent = joke.text;
+        const likes = document.createElement("span");
+        likes.className = "mini-likes";
+        likes.textContent = `😂 ${joke.likes}`;
+        item.append(text,likes);
+        item.onclick = () => { currentCategory = "الكل"; currentView = "all"; document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === "all")); renderCategories(); displayJoke(joke); };
+        item.onkeydown = e => { if (e.key === "Enter") item.click(); };
+        box.appendChild(item);
+      });
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+    document.getElementById("search-input").addEventListener("input", () => {
+      currentView = "all";
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === "all"));
+      seenJokeIds.clear();
+      nextJoke();
+    });
+    document.getElementById("add-joke-form").addEventListener("submit", addJoke);
+    window.addEventListener("storage", event => {
+      if (event.key === STORAGE_KEY) { safeRead(); renderPopular(); nextJoke(); }
+    });
+    function init() {
+      safeRead();
+      initTheme();
+      renderCategories();
+      renderPopular();
+      nextJoke();
+    }
+    init();
+  </script>
+
+  <script>
+    (() => {
+      const splash = document.getElementById('welcome-splash');
+      if (!splash) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const popHearts = () => {
+        const symbols = ['💖','💕','💗','✨','💘','❤️'];
+        for (let i = 0; i < 26; i++) {
+          const particle = document.createElement('span');
+          particle.className = 'welcome-particle';
+          particle.textContent = symbols[i % symbols.length];
+          const angle = (Math.PI * 2 * i) / 26;
+          const distance = 120 + Math.random() * 210;
+          particle.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+          particle.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
+          particle.style.setProperty('--r', `${Math.random() * 100 - 50}deg`);
+          splash.appendChild(particle);
+          particle.addEventListener('animationend', () => particle.remove(), {once:true});
+        }
+      };
+      window.setTimeout(() => {
+        splash.classList.add('burst');
+        popHearts();
+        window.setTimeout(() => splash.classList.add('show-title'), 180);
+      }, reduced ? 100 : 1250);
+      window.setTimeout(() => splash.classList.add('is-leaving'), reduced ? 700 : 3100);
+      window.setTimeout(() => splash.remove(), reduced ? 1000 : 3900);
+    })();
+  </script>
+
+</body>
+</html>
