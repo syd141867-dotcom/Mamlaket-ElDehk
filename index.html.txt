@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة الضحك 😂 | نكت تموت من الضحك</title>
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد خطوط جوجل العربية (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brandYellow: '#FBBF24',
+                        brandOrange: '#F97316',
+                        brandPink: '#EC4899',
+                        darkBg: '#0F172A',
+                        darkCard: '#1E293B',
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.92) translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        /* إخفاء شريط التمرير مع الحفاظ على التمرير الأفقي للتصنيفات */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .emoji-glow {
+            filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.5));
+        }
+    </style>
+</head>
+<body class="bg-orange-50/60 text-slate-800 dark:bg-darkBg dark:text-slate-100 min-h-screen flex flex-col selection:bg-amber-300 selection:text-slate-900">
+
+    <!-- خلفية جمالية دافئة ومتحركة -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-300/30 dark:bg-amber-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-24 w-80 h-80 bg-pink-300/25 dark:bg-pink-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-sky-300/25 dark:bg-sky-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- الهيدر (رأس الصفحة) -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-darkCard/85 border-b border-orange-200/60 dark:border-slate-700/60 shadow-sm transition-colors">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- الشعار -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-pink-500 flex items-center justify-center text-2xl shadow-md shadow-orange-500/25 emoji-glow">
+                    <span>🤣</span>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black bg-gradient-to-l from-pink-600 via-orange-500 to-amber-500 dark:from-amber-400 dark:via-orange-400 dark:to-pink-400 bg-clip-text text-transparent">
+                        مملكة الضحك 😂
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">
+                        جرعتك اليومية من النكت اللي تموت من الضحك
+                    </p>
+                </div>
+            </div>
+
+            <!-- زر الوضع الليلي/النهاري -->
+            <button id="theme-toggle" onclick="toggleTheme()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-900 dark:text-amber-300 font-bold text-sm transition-all shadow-sm active:scale-95 border border-amber-300/60 dark:border-slate-600" title="تبديل المظهر">
+                <span id="theme-icon" class="text-lg">🌙</span>
+                <span id="theme-text" class="hidden sm:inline">وضع ليلي</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-7">
+
+        <!-- شريط التصنيفات -->
+        <section aria-label="تصنيفات النكت">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h2 class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <span>🎯</span> اختار نوع الضحك:
+                </h2>
+                <span id="jokes-count-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300 border border-orange-200/70 dark:border-orange-800/40">
+                    جاري التحميل...
+                </span>
+            </div>
+            
+            <div id="categories-container" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2">
+                <!-- يتم توليد الأزرار بواسطة الجافاسكريبت -->
+            </div>
+        </section>
+
+        <!-- بطاقة النكتة الرئيسية -->
+        <section aria-label="عرض النكتة">
+            <div class="relative bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-10 shadow-xl shadow-orange-900/5 dark:shadow-black/30 border-2 border-orange-200/80 dark:border-slate-700 transition-all overflow-hidden">
+                
+                <!-- زخرفة خفيفة في الخلفية -->
+                <div class="absolute -top-6 -left-6 text-7xl opacity-5 dark:opacity-10 pointer-events-none select-none rotate-12">😂</div>
+                <div class="absolute -bottom-6 -right-6 text-7xl opacity-5 dark:opacity-10 pointer-events-none select-none -rotate-12">🤣</div>
+
+                <!-- شارة التصنيف ورقم النكتة -->
+                <div class="relative flex items-center justify-between mb-6">
+                    <span id="current-category-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-100 to-orange-100 text-orange-700 dark:from-amber-900/40 dark:to-orange-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+                        ⚡ نكت سريعة
+                    </span>
+                    <span id="joke-number" class="text-xs font-extrabold text-slate-400 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-lg">
+                        #1
+                    </span>
+                </div>
+
+                <!-- نص النكتة -->
+                <div class="relative min-h-[160px] sm:min-h-[190px] flex items-center justify-center my-4">
+                    <p id="joke-text" class="text-xl sm:text-2xl md:text-3xl font-bold text-center leading-relaxed sm:leading-loose text-slate-800 dark:text-slate-100 font-tajawal animate-pop-in">
+                        جاري تجهيز النكتة...
+                    </p>
+                </div>
+
+                <!-- شريط التفاعل مع النكتة -->
+                <div class="relative mt-8 pt-6 border-t border-slate-100 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+                    
+                    <!-- زر الضحك (اللايك) -->
+                    <button id="like-btn" onclick="likeCurrentJoke()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-400 font-bold transition-all active:scale-90 border border-amber-200 dark:border-slate-600 group cursor-pointer">
+                        <span class="text-2xl group-hover:scale-125 transition-transform">😂</span>
+                        <span>فطست ضحك</span>
+                        <span id="like-count" class="px-2.5 py-0.5 text-xs rounded-full bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 font-extrabold">0</span>
+                    </button>
+
+                    <!-- أزرار النسخ والمشاركة -->
+                    <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                        <!-- زر النسخ -->
+                        <button onclick="copyCurrentJoke()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-900/30 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold text-sm transition-all active:scale-95 border border-sky-200 dark:border-sky-800/50 cursor-pointer">
+                            <span>📋</span>
+                            <span>نسخ</span>
+                        </button>
+
+                        <!-- زر واتساب -->
+                        <button onclick="shareWhatsApp()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold text-sm transition-all active:scale-95 border border-emerald-200 dark:border-emerald-800/50 cursor-pointer">
+                            <span>💬</span>
+                            <span>واتساب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر النكتة التالية الضخم -->
+            <div class="mt-6 flex justify-center">
+                <button onclick="nextJoke()" class="w-full sm:w-auto min-w-[280px] py-4 px-8 rounded-2xl bg-gradient-to-l from-pink-500 via-orange-500 to-amber-500 hover:from-pink-600 hover:via-orange-600 hover:to-amber-500 text-white font-black text-lg sm:text-xl shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center justify-center gap-3 cursor-pointer">
+                    <span>هات نكتة تانية</span>
+                    <span class="text-2xl animate-bounce">🤣</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- قسم أضف نكتتك -->
+        <section aria-label="أضف نكتتك" class="pt-4">
+            <div class="bg-white/95 dark:bg-darkCard/95 rounded-3xl p-6 sm:p-8 shadow-lg border border-sky-200/80 dark:border-slate-700">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-400 flex items-center justify-center text-2xl">
+                        ✍️
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-white">
+                            عندك نكتة تموت من الضحك؟ ضيفها!
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            هتنضاف فوراً للموقع وتتحفظ عندك عشان تفضل تضحك عليها
+                        </p>
+                    </div>
+                </div>
+
+                <form id="add-joke-form" onsubmit="handleAddJoke(event)" class="space-y-4">
+                    <div>
+                        <label for="new-joke-category" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            تصنيف النكتة:
+                        </label>
+                        <select id="new-joke-category" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-orange-400 transition-all">
+                            <option value="نكت سريعة">⚡ نكت سريعة</option>
+                            <option value="نكت مساطيل">🤪 نكت مساطيل</option>
+                            <option value="نكت مدارس">🎒 نكت مدارس</option>
+                            <option value="نكت مصريين">🇪🇬 نكت مصريين</option>
+                            <option value="نكت جواز">💍 نكت جواز</option>
+                            <option value="نكت شغل">💼 نكت شغل</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="new-joke-text" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            اكتب النكتة هنا:
+                        </label>
+                        <textarea id="new-joke-text" rows="3" required placeholder="مرة واحد..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-orange-400 transition-all resize-none"></textarea>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold shadow-md shadow-sky-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                            <span>نشر النكتة</span>
+                            <span>🚀</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر (تذييل الصفحة) -->
+    <footer class="mt-auto py-6 text-center text-sm text-slate-500 dark:text-slate-400 border-t border-orange-200/40 dark:border-slate-800">
+        <p class="font-semibold">
+            اضحك من قلبك الدنيا مش مستاهلة 😂❤️ | <span class="text-orange-500 font-bold">مملكة الضحك</span>
+        </p>
+    </footer>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-900 px-6 py-3 rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2.5 border border-slate-700 dark:border-amber-300">
+            <span id="toast-icon" class="text-lg">✅</span>
+            <span id="toast-message">تم النسخ بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- عنصر مخفي لنسخ النصوص بأمان -->
+    <textarea id="clipboard-helper" class="fixed -top-96 opacity-0 pointer-events-none"></textarea>
+
+    <script>
+        // ==========================================
+        // 1. قاعدة بيانات النكت (أكثر من 42 نكتة متنوعة ومضحكة جداً)
+        // ==========================================
+        const initialJokes = [
+            // --- نكت سريعة ---
+            { id: 1, category: "نكت سريعة", text: "مرة واحد بخيل أوي، ولاده نجحوا في الامتحان، جابلهم كورة وقالهم: لو نجحتوا السنة الجاية هنفخهالكم!", likes: 124 },
+            { id: 2, category: "نكت سريعة", text: "مرة واحد أقرع حس بحاجة بتمشي على راسه، حط إيده لقاها نملة، جه يشيلها قالتله: استنى بس آخر زحليقة!", likes: 158 },
+            { id: 3, category: "نكت سريعة", text: "مرة واحد كهربائي أتجوز أربعة، جابلهم مشترك!", likes: 92 },
+            { id: 4, category: "نكت سريعة", text: "مرة دكتور سنان اشترى عمارة، أجرها كلها إلا الدور الأرضي خلاه خلع!", likes: 67 },
+            { id: 5, category: "نكت سريعة", text: "مرة واحد نام متأخر.. لقى الحلم بدأ!", likes: 113 },
+            { id: 6, category: "نكت سريعة", text: "مرة واحد غبي ماشي في الشارع لقى قشرة موزة، قال: يا نهار أبيض.. هتزحلق تاني!", likes: 89 },
+            { id: 7, category: "نكت سريعة", text: "مرة واحد شاف ساعة واقفة، جابلها كرسي!", likes: 54 },
+
+            // --- نكت مساطيل ---
+            { id: 8, category: "نكت مساطيل", text: "مسطول بيقول لصاحبه: أنا حلمت إني رحت فرنسا، صاحبه قاله: وأنا حلمت إني اتجوزت، الأول قاله: طب مقولتليش ليه كنت جيت حضرت الفرح؟ قاله: ما أنا سألت عليك قالولي سافرت فرنسا!", likes: 210 },
+            { id: 9, category: "نكت مساطيل", text: "مسطول واقف قدام مراية ومغمض عينيه، مراته بتسأله: بتعمل إيه؟ قالها: بشوف شكلي إزاي وأنا نايم!", likes: 184 },
+            { id: 10, category: "نكت مساطيل", text: "مسطول اشترى عربية جديدة، بالليل فتح الكبوت لقى الموتور مش موجود، اتصل بالتوكيل زعلان، قالوله: يا فندم دي عربية الموتور بتاعها ورا! قالهم: طب الحمد لله.. أصل أنا لقيت موتور في الشنطة!", likes: 196 },
+            { id: 11, category: "نكت مساطيل", text: "مسطول بيقول لصاحبه: عيني حمرا أوي ومش عارف أعمل إيه؟ قاله: أول ما تخضر امشي على طول!", likes: 142 },
+            { id: 12, category: "نكت مساطيل", text: "مسطول اتصل بالإذاعة وقالهم: عايز أهدي أغنية لأمي بمناسبة عيد ميلادها.. المذيع قاله: واسمها إيه الوالدة؟ قاله: ماما!", likes: 165 },
+            { id: 13, category: "نكت مساطيل", text: "مسطول دخل صيدلية قال للدكتور: عندك لبن أطفال؟ قاله: أه، اسمه إيه؟ قاله: أي اسم، هو لسه بيعرف يقرا؟!", likes: 129 },
+            { id: 14, category: "نكت مساطيل", text: "مسطول بيسأل صاحبه: هو النهاردة السبت ولا الأحد؟ قاله: الاتنين. قاله: ما شاء الله، جايين مع بعض!", likes: 138 },
+
+            // --- نكت مدارس ---
+            { id: 15, category: "نكت مدارس", text: "المدرس: لو معاك 10 جنيه وأخوك خد منك 5 جنيه، يبقى فاضل معاك كام؟ الطالب: فاضل معايا 10 جنيه وجثة أخويا يا أستاذ!", likes: 230 },
+            { id: 16, category: "نكت مدارس", text: "المدرس بيسأل الطالب: ليه السمك مبيتكلمش؟ الطالب قاله: جرب كده تحط راسك في المية وتتكلم يا أستاذ!", likes: 147 },
+            { id: 17, category: "نكت مدارس", text: "الأب بيسأل ابنه: عملت إيه في الامتحان النهاردة؟ الابن قاله: والله يا بابا كان سهل أوي لدرجة إني سبت الورقة فاضية عشان مصعبش عليهم التصحيح!", likes: 173 },
+            { id: 18, category: "نكت مدارس", text: "مدرس رياضيات خلف ولدين واستنتج التالت!", likes: 118 },
+            { id: 19, category: "نكت مدارس", text: "طالب كسول وقع منه القلم في الامتحان، سلم الورقة وخرج!", likes: 96 },
+            { id: 20, category: "نكت مدارس", text: "المدرس: مين اللي فتح مصر؟ الطالب: والله يا أستاذ مش أنا، ده أنا لسه داخل الفصل حالاً!", likes: 131 },
+            { id: 21, category: "نكت مدارس", text: "مدرس جغرافيا سأل طالب: ما هي عاصمة فرنسا؟ الطالب قاله: فاء يا أستاذ!", likes: 88 },
+
+            // --- نكت مصريين ---
+            { id: 22, category: "نكت مصريين", text: "واحد مصري راح للدكتور وقاله: يا دكتور كل ما أشرب شاي عيني بتوجعني. الدكتور قاله: طلع المعلقة من الكوباية!", likes: 189 },
+            { id: 23, category: "نكت مصريين", text: "مرة واحد كسب مليون جنيه، راح البنك ياخدهم، الموظف قاله: عايزهم فكة ولا ورق؟ قاله: لا حطهملي في كيس أسود عشان الحسد!", likes: 176 },
+            { id: 24, category: "نكت مصريين", text: "مرة واحد اشترى تليفون جديد، صاحبه قاله: مبروك، ابعتلي رنة. قام رماه من البلكونة وقاله: وصلك؟!", likes: 141 },
+            { id: 25, category: "نكت مصريين", text: "مرة واحد راح أمريكا، لقى الناس كلها بتتكلم إنجليزي، قال: سبحان الله.. حتى العيال الصغيرة بتتكلم إنجليزي!", likes: 155 },
+            { id: 26, category: "نكت مصريين", text: "واحد دخل مطعم وطلب شوربة، لقى فيها دبابة، نادى الجرسون وقاله: إيه ده؟ الجرسون قاله: دي دبابة يا فندم. قاله: طب فين بقية الجيش؟!", likes: 122 },
+            { id: 27, category: "نكت مصريين", text: "واحد مصري دخل مسابقة من سيربح المليون، أول سؤال: ما هو الطائر الذي يلد ولا يبيض؟ اتصل بصديق وقاله: ألو.. إنت فين؟ تعالى بسرعة في سؤال غريب أوي!", likes: 134 },
+            { id: 28, category: "نكت مصريين", text: "واحد كسول جداً وقع منه قرش في الأرض، قال: يلا مش مهم.. ده قرش، قام وقع منه الجنيه، قال: خلاص نزل يجيب القرش!", likes: 110 },
+
+            // --- نكت جواز ---
+            { id: 29, category: "نكت جواز", text: "واحد بيقول لمراته: أنا النهاردة شفت واحدة شبهك بالظبط في الشارع! قالتله بلهفة: بجد؟ وكانت حلوة؟ قالها: لأ، ما أنا قولتلك شبهك بالظبط!", likes: 245 },
+            { id: 30, category: "نكت جواز", text: "واحد بيقول لصاحبه: مراتي دايماً بتكلم نفسها! صاحبه قاله: عادي، أنا مراتي بتكلم نفسها برضه، بس الفرق إن مراتك عارفة إن محدش سامعها، إنما مراتي فاكرة إني سامعها!", likes: 218 },
+            { id: 31, category: "نكت جواز", text: "واحد مراته نكدية أوي، يوم عيد ميلادها جابلها تورتة وكتب عليها: كل سنة وأنتي طيبة يا أغلى من حياتي.. قالتله: يعني حياتك رخيصة للدرجة دي؟!", likes: 199 },
+            { id: 32, category: "نكت جواز", text: "الزوجة: إنت مبتقوليش بحبك زي أيام الخطوبة ليه؟ الزوج: هو في حد بيفضل يجري ورا الأتوبيس بعد ما يركبه؟!", likes: 174 },
+            { id: 33, category: "نكت جواز", text: "واحد بيقول لمراته: نفسي أرجع أعزب تاني! قالتله: ليه يا حبيبي؟ قالها: عشان أتجوزك من أول وجديد.. (أنقذ الموقف في آخر ثانية 😂)", likes: 162 },
+            { id: 34, category: "نكت جواز", text: "واحدة بتقول لجوزها: إيه أكتر حاجة بتحبها فيا؟ جمالي ولا ذكائي؟ قالها: بصراحة بحب خفة دمك وأنتي بتسألي الأسئلة دي!", likes: 151 },
+            { id: 35, category: "نكت جواز", text: "زوجة بتسأل جوزها: لو مت هتتجوز بعدي؟ قالها: مستحيل طبعاً! قالتله: ليه؟ قالها: هو في حد يقع في حفرة ويرجع يقع فيها تاني؟!", likes: 188 },
+
+            // --- نكت شغل ---
+            { id: 36, category: "نكت شغل", text: "المدير للموظف: إنت بتيجي متأخر ليه كل يوم؟ الموظف: يا فندم ده مكتوب في يافطة الأسانسير 'ممنوع صعود أكثر من 6 أفراد' وأنا بصبر عشان مكدبش اليافطة!", likes: 132 },
+            { id: 37, category: "نكت شغل", text: "موظف بيقول لمديره: يا فندم أنا بقالي 5 سنين بطلب زيادة في المرتب! المدير قاله: برافو عليك، دي اسمها ثبات على المبدأ، كمل زي ما إنت!", likes: 167 },
+            { id: 38, category: "نكت شغل", text: "واحد راح يعمل انترفيو، الـ HR سأله: شايف نفسك فين بعد 5 سنين؟ قاله: لو ربنا أحياني هكون في بيتي مش في الشركة دي إن شاء الله!", likes: 204 },
+            { id: 39, category: "نكت شغل", text: "موظف بيسأل زميله: هو ليه المدير بيبصلنا واحنا بنشتغل؟ زميله قاله: عشان يتأكد إننا بنمثل بضمير!", likes: 119 },
+            { id: 40, category: "نكت شغل", text: "المدير: ليه نمت على مكتبك؟ الموظف: لا يا فندم أنا كنت بغمض عيني عشان أتخيل حجم النجاح اللي هنحققه!", likes: 144 },
+            { id: 41, category: "نكت شغل", text: "واحد اتصل بالشغل وقالهم: أنا مش هقدر أجي النهاردة عشان تعبان. المدير قاله: تعبان من إيه؟ قاله: تعبان من إني بشتغل كل يوم!", likes: 158 },
+            { id: 42, category: "نكت شغل", text: "المدير بيسأل موظف جديد: إيه أكبر نقطة ضعف عندك؟ قاله: الصراحة. المدير قاله: بس الصراحة مش نقطة ضعف! قاله: مش فارق معايا رأيك بصراحة!", likes: 193 }
+        ];
+
+        // التصنيفات المتاحة مع الأيقونات
+        const categories = [
+            { name: "الكل", icon: "🌟" },
+            { name: "نكت سريعة", icon: "⚡" },
+            { name: "نكت مساطيل", icon: "🤪" },
+            { name: "نكت مدارس", icon: "🎒" },
+            { name: "نكت مصريين", icon: "🇪🇬" },
+            { name: "نكت جواز", icon: "💍" },
+            { name: "نكت شغل", icon: "💼" }
+        ];
+
+        // ==========================================
+        // 2. إدارة حالة التطبيق (State Management)
+        // ==========================================
+        let jokes = [];
+        let currentCategory = "الكل";
+        let currentJoke = null;
+        let seenJokeIds = new Set();
+        let likedJokeIds = new Set();
+
+        // ==========================================
+        // 3. التهيئة عند تحميل الصفحة
+        // ==========================================
+        window.onload = function() {
+            loadJokesFromStorage();
+            initTheme();
+            renderCategories();
+            selectCategory("الكل");
+        };
+
+        function loadJokesFromStorage() {
+            try {
+                const savedJokes = localStorage.getItem('mamlaket_eldehk_data');
+                const savedLikes = localStorage.getItem('mamlaket_eldehk_likes');
+                
+                if (savedJokes) {
+                    jokes = JSON.parse(savedJokes);
+                } else {
+                    jokes = [...initialJokes];
+                    saveJokesToStorage();
+                }
+
+                if (savedLikes) {
+                    likedJokeIds = new Set(JSON.parse(savedLikes));
+                }
+            } catch (e) {
+                console.error("خطأ في قراءة التخزين المحلي:", e);
+                jokes = [...initialJokes];
+            }
+        }
+
+        function saveJokesToStorage() {
+            try {
+                localStorage.setItem('mamlaket_eldehk_data', JSON.stringify(jokes));
+                localStorage.setItem('mamlaket_eldehk_likes', JSON.stringify([...likedJokeIds]));
+            } catch (e) {
+                console.error("خطأ في حفظ البيانات:", e);
+            }
+        }
+
+        // ==========================================
+        // 4. إدارة الوضع الليلي والنهاري
+        // ==========================================
+        function initTheme() {
+            const savedTheme = localStorage.getItem('mamlaket_eldehk_theme');
+            applyTheme(savedTheme === 'dark');
+        }
+
+        function toggleTheme() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            const newDarkState = !isCurrentlyDark;
+            applyTheme(newDarkState);
+            localStorage.setItem('mamlaket_eldehk_theme', newDarkState ? 'dark' : 'light');
+            showToast(newDarkState ? "فعلنا الوضع الليلي 🌙" : "فعلنا الوضع النهاري ☀️", newDarkState ? "🌙" : "☀️");
+        }
+
+        function applyTheme(isDark) {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            if (isDark) {
+                html.classList.add('dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'وضع نهاري';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'وضع ليلي';
+            }
+        }
+
+        // ==========================================
+        // 5. عرض التصنيفات واختيار النكتة
+        // ==========================================
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = '';
+
+            categories.forEach(cat => {
+                const isSelected = cat.name === currentCategory;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectCategory(cat.name);
+                
+                btn.className = isSelected
+                    ? 'flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm bg-gradient-to-l from-pink-500 via-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/25 transform scale-105 transition-all cursor-pointer'
+                    : 'flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm bg-white dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:bg-orange-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700 transition-all cursor-pointer';
+
+                btn.innerHTML = `<span>${cat.icon}</span><span>${cat.name}</span>`;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectCategory(categoryName) {
+            currentCategory = categoryName;
+            seenJokeIds.clear();
+            renderCategories();
+            updateCountBadge();
+            nextJoke();
+        }
+
+        function getFilteredJokes() {
+            if (currentCategory === "الكل") return jokes;
+            return jokes.filter(j => j.category === currentCategory);
+        }
+
+        function updateCountBadge() {
+            const filtered = getFilteredJokes();
+            document.getElementById('jokes-count-badge').textContent = `${filtered.length} نكتة متاحة`;
+        }
+
+        function nextJoke() {
+            const filtered = getFilteredJokes();
+            if (filtered.length === 0) return;
+
+            let available = filtered.filter(j => !seenJokeIds.has(j.id));
+            if (available.length === 0) {
+                seenJokeIds.clear();
+                available = filtered.length > 1 && currentJoke 
+                    ? filtered.filter(j => j.id !== currentJoke.id) 
+                    : filtered;
+            }
+
+            const randomIndex = Math.floor(Math.random() * available.length);
+            currentJoke = available[randomIndex];
+            seenJokeIds.add(currentJoke.id);
+            displayJoke(currentJoke);
+        }
+
+        function displayJoke(joke) {
+            const textEl = document.getElementById('joke-text');
+            const catBadge = document.getElementById('current-category-badge');
+            const numBadge = document.getElementById('joke-number');
+            const likeCountEl = document.getElementById('like-count');
+            const likeBtn = document.getElementById('like-btn');
+
+            // إعادة تشغيل الأنيميشن
+            textEl.classList.remove('animate-pop-in');
+            void textEl.offsetWidth;
+            textEl.classList.add('animate-pop-in');
+
+            textEl.textContent = joke.text;
+            const catObj = categories.find(c => c.name === joke.category) || { icon: "😂" };
+            catBadge.innerHTML = `<span>${catObj.icon}</span><span>${joke.category}</span>`;
+            numBadge.textContent = `#${joke.id}`;
+            likeCountEl.textContent = joke.likes;
+
+            if (likedJokeIds.has(joke.id)) {
+                likeBtn.classList.add('ring-2', 'ring-amber-400', 'bg-amber-100', 'dark:bg-amber-900/40');
+            } else {
+                likeBtn.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-100', 'dark:bg-amber-900/40');
+            }
+        }
+
+        // ==========================================
+        // 6. التفاعل (ضحك، نسخ، واتساب)
+        // ==========================================
+        function likeCurrentJoke() {
+            if (!currentJoke) return;
+
+            if (likedJokeIds.has(currentJoke.id)) {
+                likedJokeIds.delete(currentJoke.id);
+                currentJoke.likes = Math.max(0, currentJoke.likes - 1);
+            } else {
+                likedJokeIds.add(currentJoke.id);
+                currentJoke.likes += 1;
+                showToast("تدوم الضحكة يا بطل! 😂", "😂");
+            }
+
+            const index = jokes.findIndex(j => j.id === currentJoke.id);
+            if (index !== -1) {
+                jokes[index].likes = currentJoke.likes;
+                saveJokesToStorage();
+            }
+            displayJoke(currentJoke);
+        }
+
+        function copyCurrentJoke() {
+            if (!currentJoke) return;
+            const textToCopy = `${currentJoke.text}\n\n😂 من موقع مملكة الضحك`;
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = textToCopy;
+            helper.select();
+            helper.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast("تم نسخ النكتة! ابعتها لصحابك 📋", "✅");
+            } catch (err) {
+                showToast("حصلت مشكلة في النسخ، جرب تاني!", "⚠️");
+            }
+        }
+
+        function shareWhatsApp() {
+            if (!currentJoke) return;
+            const text = encodeURIComponent(`${currentJoke.text}\n\n😂 اضحك أكتر على موقع *مملكة الضحك*`);
+            window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+        }
+
+        // ==========================================
+        // 7. إضافة نكتة جديدة من المستخدم
+        // ==========================================
+        function handleAddJoke(event) {
+            event.preventDefault();
+            const categoryInput = document.getElementById('new-joke-category');
+            const textInput = document.getElementById('new-joke-text');
+            const text = textInput.value.trim();
+            const category = categoryInput.value;
+
+            if (text.length < 10) {
+                showToast("اكتب نكتة كاملة عشان نضحك بجد! 😅", "⚠️");
+                return;
+            }
+
+            const newId = jokes.length > 0 ? Math.max(...jokes.map(j => j.id)) + 1 : 1;
+            const newJoke = { id: newId, category: category, text: text, likes: 1 };
+
+            jokes.unshift(newJoke);
+            likedJokeIds.add(newId);
+            saveJokesToStorage();
+
+            textInput.value = '';
+            currentCategory = category;
+            renderCategories();
+            updateCountBadge();
+            currentJoke = newJoke;
+            seenJokeIds.clear();
+            seenJokeIds.add(newJoke.id);
+            displayJoke(newJoke);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("تسلم إيدك! نكتتك نورت المملكة 🎉", "🚀");
+        }
+
+        // ==========================================
+        // 8. نظام الإشعارات (Toast)
+        // ==========================================
+        let toastTimeout;
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
